@@ -45,7 +45,7 @@ export default function Home() {
         />
 
         <div ref={resultRef}>
-          <GenerationPipeline state={state} onRetry={handleRetry} />
+          <GenerationPipeline state={state} input={lastInputRef.current} onRetry={handleRetry} />
         </div>
       </div>
     </main>

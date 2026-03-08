@@ -1,4 +1,4 @@
-import type { GenerationState } from "@/types";
+import type { GenerationInput, GenerationState } from "@/types";
 
 const DISTANCE_LABELS: Record<string, string> = {
   D0: "D0: コア",
@@ -17,8 +17,17 @@ function escapeCSV(value: string): string {
   return value;
 }
 
-function buildCSV(state: GenerationState): string {
+function buildCSV(input: GenerationInput, state: GenerationState): string {
   const lines: string[] = [];
+
+  // セクション0: 入力情報
+  lines.push("項目,内容");
+  lines.push(`商品名,${escapeCSV(input.productName)}`);
+  lines.push(`商品の特徴・詳細情報,${escapeCSV(input.productDetails)}`);
+  lines.push(`ターゲット層 / ペルソナ,${escapeCSV(input.targetPersona || "（未入力）")}`);
+
+  // 空行区切り
+  lines.push("");
 
   // セクション1: 距離の法則マップ
   lines.push("距離,キーワード");
@@ -59,8 +68,8 @@ function buildCSV(state: GenerationState): string {
   return lines.join("\r\n");
 }
 
-export function downloadCSV(state: GenerationState): void {
-  const csv = buildCSV(state);
+export function downloadCSV(input: GenerationInput, state: GenerationState): void {
+  const csv = buildCSV(input, state);
   const bom = "\uFEFF";
   const blob = new Blob([bom + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);

@@ -14,14 +14,15 @@ import { ErrorDisplay } from "@/components/error-display";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { downloadCSV } from "@/lib/csv";
-import type { GenerationState } from "@/types";
+import type { GenerationInput, GenerationState } from "@/types";
 
 interface GenerationPipelineProps {
   state: GenerationState;
+  input: GenerationInput | null;
   onRetry: () => void;
 }
 
-export function GenerationPipeline({ state, onRetry }: GenerationPipelineProps) {
+export function GenerationPipeline({ state, input, onRetry }: GenerationPipelineProps) {
   const { status, currentPhase, phase1Result, phase2Result, phase3Result, error } = state;
 
   if (status === "idle") return null;
@@ -90,7 +91,7 @@ export function GenerationPipeline({ state, onRetry }: GenerationPipelineProps) 
         <Button
           variant="outline"
           className="w-full"
-          onClick={() => downloadCSV(state)}
+          onClick={() => input && downloadCSV(input, state)}
         >
           <Download className="mr-2 h-4 w-4" />
           CSVダウンロード

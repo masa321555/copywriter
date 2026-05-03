@@ -12,7 +12,7 @@ interface Phase1ResultViewProps {
 
 const distanceLevels = [
   { key: "D0", label: "D0: コア（商品そのもの）", color: "bg-red-100 text-red-800" },
-  { key: "D1", label: "D1: 機能・スペック", color: "bg-orange-100 text-orange-800" },
+  { key: "D1", label: "D1: 機能・仕組み・スペック", color: "bg-orange-100 text-orange-800" },
   { key: "D2", label: "D2: ベネフィット", color: "bg-yellow-100 text-yellow-800" },
   { key: "D3", label: "D3: 情緒的価値", color: "bg-green-100 text-green-800" },
   { key: "D4", label: "D4: 生活シーン", color: "bg-blue-100 text-blue-800" },

@@ -2,7 +2,7 @@ import type { GenerationInput, GenerationState } from "@/types";
 
 const DISTANCE_LABELS: Record<string, string> = {
   D0: "D0: コア",
-  D1: "D1: 機能・スペック",
+  D1: "D1: 機能・仕組み・スペック",
   D2: "D2: ベネフィット",
   D3: "D3: 情緒的価値",
   D4: "D4: 生活シーン",
@@ -25,6 +25,16 @@ function buildCSV(input: GenerationInput, state: GenerationState): string {
   lines.push(`商品名,${escapeCSV(input.productName)}`);
   lines.push(`商品の特徴・詳細情報,${escapeCSV(input.productDetails)}`);
   lines.push(`ターゲット層 / ペルソナ,${escapeCSV(input.targetPersona || "（未入力）")}`);
+  lines.push(`媒体（用途）,${escapeCSV(input.medium || "汎用")}`);
+  lines.push(
+    `トーン＆マナー,${escapeCSV(
+      input.tones && input.tones.length > 0 ? input.tones.join(" / ") : "標準"
+    )}`
+  );
+  lines.push(`CTA（期待アクション）,${escapeCSV(input.cta || "（未入力）")}`);
+  lines.push(
+    `あえて触れない要素,${escapeCSV(input.excludeElements || "（未入力）")}`
+  );
 
   // 空行区切り
   lines.push("");

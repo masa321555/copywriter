@@ -1,10 +1,61 @@
 import { z } from "zod";
 
+// 媒体（用途）の選択肢
+export const mediumEnum = z.enum([
+  "汎用",
+  "ポスター・OOH",
+  "メルマガ",
+  "SNS投稿",
+  "Web広告バナー",
+  "店頭POP",
+  "動画CM",
+  "ラジオCM",
+  "プレスリリース",
+  "ECサイト商品ページ",
+]);
+
+// トーン＆マナーの選択肢
+export const toneEnum = z.enum([
+  "標準",
+  "丁寧・上品",
+  "親しみやすい",
+  "ワクワク・高揚感",
+  "誠実・信頼",
+  "カジュアル",
+  "高級感・ラグジュアリー",
+  "ユーモア・遊び心",
+  "情緒的・詩的",
+  "力強い・断定的",
+]);
+
 // 入力バリデーション
 export const generationInputSchema = z.object({
-  productName: z.string().min(1, "商品名を入力してください").max(100, "商品名は100文字以内で入力してください"),
-  productDetails: z.string().min(1, "商品の特徴・詳細情報を入力してください").max(2000, "詳細情報は2000文字以内で入力してください"),
-  targetPersona: z.string().max(500, "ターゲット層は500文字以内で入力してください").default(""),
+  productName: z
+    .string()
+    .min(1, "商品名を入力してください")
+    .max(100, "商品名は100文字以内で入力してください"),
+  productDetails: z
+    .string()
+    .min(1, "商品の特徴・詳細情報を入力してください")
+    .max(2000, "詳細情報は2000文字以内で入力してください"),
+  targetPersona: z
+    .string()
+    .max(500, "ターゲット層は500文字以内で入力してください")
+    .default(""),
+  // 媒体（用途）— デフォルトは汎用
+  medium: mediumEnum.default("汎用"),
+  // トーン＆マナー — 複数選択可、デフォルトは標準
+  tones: z.array(toneEnum).default(["標準"]),
+  // CTA（読者に期待する最終アクション）— 任意
+  cta: z
+    .string()
+    .max(300, "CTAは300文字以内で入力してください")
+    .default(""),
+  // ネガティブプロンプト（あえて触れない要素）— 任意
+  excludeElements: z
+    .string()
+    .max(500, "除外指定は500文字以内で入力してください")
+    .default(""),
 });
 
 // Phase 1 LLM出力

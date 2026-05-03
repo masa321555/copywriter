@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PhaseIndicator } from "@/components/phase-indicator";
+import { InputSummary } from "@/components/input-summary";
 import { Phase1ResultView } from "@/components/phase1-result";
 import { Phase2ResultView } from "@/components/phase2-result";
 import { Phase3ResultView } from "@/components/phase3-result";
@@ -40,6 +41,8 @@ export function GenerationPipeline({ state, input, onRetry }: GenerationPipeline
   return (
     <div className="space-y-4">
       <PhaseIndicator currentPhase={currentPhase} status={status} />
+
+      {input && <InputSummary input={input} />}
 
       {error && <ErrorDisplay message={error} onRetry={onRetry} />}
 

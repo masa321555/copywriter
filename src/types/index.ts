@@ -1,14 +1,44 @@
+// 媒体（用途）
+export type Medium =
+  | "汎用"
+  | "ポスター・OOH"
+  | "メルマガ"
+  | "SNS投稿"
+  | "Web広告バナー"
+  | "店頭POP"
+  | "動画CM"
+  | "ラジオCM"
+  | "プレスリリース"
+  | "ECサイト商品ページ";
+
+// トーン＆マナー
+export type Tone =
+  | "標準"
+  | "丁寧・上品"
+  | "親しみやすい"
+  | "ワクワク・高揚感"
+  | "誠実・信頼"
+  | "カジュアル"
+  | "高級感・ラグジュアリー"
+  | "ユーモア・遊び心"
+  | "情緒的・詩的"
+  | "力強い・断定的";
+
 // 入力
 export interface GenerationInput {
   productName: string;
   productDetails: string;
   targetPersona: string;
+  medium: Medium;
+  tones: Tone[];
+  cta: string;
+  excludeElements: string;
 }
 
 // Phase 1: 距離の法則マップ
 export interface DistanceKeywords {
   D0: string[]; // コア（商品そのもの）
-  D1: string[]; // 機能・スペック
+  D1: string[]; // 機能・仕組み・スペック
   D2: string[]; // ベネフィット
   D3: string[]; // 情緒的価値
   D4: string[]; // 生活シーン
